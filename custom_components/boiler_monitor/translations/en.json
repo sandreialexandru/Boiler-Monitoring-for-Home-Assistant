@@ -285,6 +285,12 @@
       },
       "recommended_curve_slope": {
         "name": "Recommended curve slope"
+      },
+      "volume_flow_lph": {
+        "name": "Water volume flow"
+      },
+      "hydraulic_power_kw": {
+        "name": "Estimated hydraulic power"
       }
     },
     "binary_sensor": {

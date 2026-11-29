@@ -714,3 +714,7 @@ power from volume flow and flow/return temperature difference:
 This approximation assumes water and representative temperature
 measurements. It is not a calibrated heat meter and is not
 automatically added to the energy totals.
+
+Both volume flow and estimated hydraulic power are exposed
+as dedicated Home Assistant measurement sensors. The hydraulic
+power entity requires both flow and return temperature sources.

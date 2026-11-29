@@ -285,6 +285,12 @@
       },
       "recommended_curve_slope": {
         "name": "Pantă recomandată a curbei"
+      },
+      "volume_flow_lph": {
+        "name": "Debit volumetric de apă"
+      },
+      "hydraulic_power_kw": {
+        "name": "Putere termică hidraulică estimată"
       }
     },
     "binary_sensor": {

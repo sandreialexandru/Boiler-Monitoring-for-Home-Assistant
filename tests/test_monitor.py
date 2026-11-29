@@ -1373,3 +1373,44 @@ async def test_hydraulic_power_source(hass: HomeAssistant, freezer):
     hass.states.async_set(entity, 500, {"unit_of_measurement": "l/h"})
     temps(hass, flow=35, ret=40)
     assert monitor.hydraulic_power_kw() is None
+
+
+def _contribution_entity_id(hass, key):
+    from homeassistant.helpers import entity_registry as er
+
+    registry = er.async_get(hass)
+    matches = [
+        entity.entity_id
+        for entity in registry.entities.values()
+        if entity.platform == "boiler_monitor"
+        and entity.unique_id.endswith("_" + key)
+    ]
+    assert len(matches) == 1, (key, matches)
+    return matches[0]
+
+
+
+async def test_hydraulic_entity_registration(
+    hass: HomeAssistant, freezer
+):
+    freezer.move_to("2026-11-10 08:00:30+02:00")
+    temps(hass, flow=50, ret=40)
+    entity = "sensor.test_hydraulic_flow"
+    hass.states.async_set(
+        entity, 500, {"unit_of_measurement": "L/h"}
+    )
+    await burner(hass, False)
+
+    await setup(
+        hass,
+        {**DATA, "volume_flow_entity": entity},
+        {**OPTIONS, "notify_service": ""},
+    )
+
+    flow = st(hass, _contribution_entity_id(hass, "volume_flow_lph"))
+    power = st(hass, _contribution_entity_id(hass, "hydraulic_power_kw"))
+
+    assert float(flow.state) == 500
+    assert flow.attributes["unit_of_measurement"] == "L/h"
+    assert float(power.state) == pytest.approx(5.815, abs=0.02)
+    assert power.attributes["unit_of_measurement"] == "kW"
