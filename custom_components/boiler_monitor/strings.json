@@ -26,7 +26,8 @@
           "max_power_kw": "Boiler maximum heating power (kW) – optional",
           "min_power_kw": "Boiler minimum heating power (kW) – optional",
           "burner_starts_entity": "Boiler burner-starts counter – optional",
-          "gas_entity": "Gas meter (total consumption) – optional"
+          "gas_entity": "Gas meter (total consumption) – optional",
+          "volume_flow_entity": "Water volume flow sensor"
         },
         "data_description": {
           "name": "A name for this boiler. It is used for the device and for the entity IDs, e.g. \"Centrala\" creates sensor.centrala_status.",
@@ -50,7 +51,8 @@
           "max_power_kw": "Nominal heating power of the boiler at 100 % modulation, from its data plate or manual (e.g. 24). Needed for heat power and kWh.",
           "min_power_kw": "Heating power at minimum modulation (e.g. 3.5). Optional: when set, the estimated power never drops below it while burning.",
           "burner_starts_entity": "A counter of burner starts reported by the boiler itself (OpenTherm, ems-esp, ebusd). It is more accurate than counting the relay, and is used for starts today and starts per demand hour.",
-          "gas_entity": "A total-increasing gas meter (m³ or kWh), e.g. from a meter reader. Enables gas today and gas per degree-day. A meter reset is detected and ignored."
+          "gas_entity": "A total-increasing gas meter (m³ or kWh), e.g. from a meter reader. Enables gas today and gas per degree-day. A meter reset is detected and ignored.",
+          "volume_flow_entity": "Water volume flow sensor"
         }
       },
       "reconfigure": {
@@ -76,7 +78,8 @@
           "max_power_kw": "Boiler maximum heating power (kW) – optional",
           "min_power_kw": "Boiler minimum heating power (kW) – optional",
           "burner_starts_entity": "Boiler burner-starts counter – optional",
-          "gas_entity": "Gas meter (total consumption) – optional"
+          "gas_entity": "Gas meter (total consumption) – optional",
+          "volume_flow_entity": "Water volume flow sensor"
         },
         "data_description": {
           "burner_entity": "The entity that is ON while the burner fires or while there is heat demand. It can be a switch (e.g. the ESPHome relay that drives the boiler), a binary_sensor (flame), an input_boolean, a climate entity (its hvac_action is used) or a sensor with a text state. If you also set a flame sensor below, this entity is the heat demand.",
@@ -99,7 +102,8 @@
           "max_power_kw": "Nominal heating power of the boiler at 100 % modulation, from its data plate or manual (e.g. 24). Needed for heat power and kWh.",
           "min_power_kw": "Heating power at minimum modulation (e.g. 3.5). Optional: when set, the estimated power never drops below it while burning.",
           "burner_starts_entity": "A counter of burner starts reported by the boiler itself (OpenTherm, ems-esp, ebusd). It is more accurate than counting the relay, and is used for starts today and starts per demand hour.",
-          "gas_entity": "A total-increasing gas meter (m³ or kWh), e.g. from a meter reader. Enables gas today and gas per degree-day. A meter reset is detected and ignored."
+          "gas_entity": "A total-increasing gas meter (m³ or kWh), e.g. from a meter reader. Enables gas today and gas per degree-day. A meter reset is detected and ignored.",
+          "volume_flow_entity": "Water volume flow sensor"
         },
         "description": "Required: the burner (or heat-demand) entity, the indoor temperature sensors, and an outdoor temperature source (an outdoor sensor or a weather entity). Everything else is optional: each sensor you add enables the reports that need it, and reports whose sensor is missing are simply not created."
       }

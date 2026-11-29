@@ -28,6 +28,7 @@ from homeassistant.util import dt as dt_util, slugify
 
 from . import comfort as cmf
 from .const import (
+    CONF_VOLUME_FLOW,
     CONF_BURNER,
     CONF_BURNER_ON_STATE,
     CONF_CSV_LOG,
@@ -568,6 +569,29 @@ class BoilerMonitor:
             return v
         st = self._thermostat()
         return self._ha_temp(st.attributes.get("current_temperature")) if st else None
+
+    def volume_flow_lph(self) -> float | None:
+        entity = self.cfg.get(CONF_VOLUME_FLOW)
+        value = self._state_val(entity)
+        unit = (self.source_unit(CONF_VOLUME_FLOW) or "").lower().strip()
+        if value is None or value < 0:
+            return None
+        factors = {
+            "l/h": 1.0,
+            "l/min": 60.0,
+            "m³/h": 1000.0,
+            "m3/h": 1000.0,
+        }
+        factor = factors.get(unit)
+        return value * factor if factor is not None else None
+
+    def hydraulic_power_kw(self) -> float | None:
+        # Approximation for water, not glycol mixtures.
+        flow = self.volume_flow_lph()
+        delta = self.delta_t()
+        if flow is None or delta is None or delta < 0:
+            return None
+        return flow * delta * 1.163 / 1000
 
     def delta_t(self) -> float | None:
         f, r = self.flow_temp(), self.return_temp()
@@ -1559,6 +1583,9 @@ class BoilerMonitor:
         if self.cfg.get(CONF_GAS):
             out["gas_today"] = round(self._sum_hours(_hour_key(today_start), now + 1, "gas"), 3)
             out["gas_per_hdd"] = self.burn_per_hdd(7, "gas")
+        if self.cfg.get(CONF_VOLUME_FLOW):
+            out["volume_flow_lph"] = _r(self.volume_flow_lph(), 1)
+            out["hydraulic_power_kw"] = _r(self.hydraulic_power_kw(), 2)
         self.heat_loss_data = self.heat_loss()
         out["heat_loss_w_per_k"] = (self.heat_loss_data or {}).get("w_per_k")
         self.curve_advice_data = self.curve_advice()
