@@ -699,3 +699,14 @@ For every steady hour (thermostat setting unchanged) in which the burner ran at 
 - Rooms at the setting while the burner runs only part of the hour → the recommended flow is lower: the boiler would run longer at a lower temperature, which is what weather compensation is for.
 
 On the boiler, change the slope by the factor shown, then the offset until its flow target at the current outdoor temperature matches the recommended line. Re-check after a few days.
+
+
+### Direct thermal power source
+
+An optional `thermal_power_entity` accepts a thermal output
+sensor in W or kW. When configured, it takes precedence over
+the modulation-based estimate. Invalid or unavailable values
+are not silently replaced by zero.
+
+The existing heating-cycle energy accounting remains unchanged.
+This is not a whole-system or fuel-energy meter.

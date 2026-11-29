@@ -28,6 +28,7 @@ from homeassistant.util import dt as dt_util, slugify
 
 from . import comfort as cmf
 from .const import (
+    CONF_THERMAL_POWER,
     CONF_BURNER,
     CONF_BURNER_ON_STATE,
     CONF_CSV_LOG,
@@ -489,10 +490,23 @@ class BoilerMonitor:
 
     @property
     def has_power(self) -> bool:
+        if self.cfg.get(CONF_THERMAL_POWER):
+            return True
         return bool(self.cfg.get(CONF_MODULATION)) and _f(self.cfg.get(CONF_POWER_MAX)) not in (None, 0.0)
 
     def heat_power(self) -> float | None:
         """Heat output now in kW: modulation x maximum power, never below the minimum."""
+        if self.cfg.get(CONF_THERMAL_POWER):
+            entity = self.cfg[CONF_THERMAL_POWER]
+            value = self._state_val(entity)
+            unit = (self.source_unit(CONF_THERMAL_POWER) or "").lower().strip()
+            if value is None or value < 0:
+                return None
+            if unit == "w":
+                return value / 1000
+            if unit == "kw":
+                return value
+            return None
         if not self.has_power:
             return None
         if not self.burner_on:
