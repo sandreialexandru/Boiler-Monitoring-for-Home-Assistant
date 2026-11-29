@@ -285,6 +285,9 @@
       },
       "recommended_curve_slope": {
         "name": "Pantă recomandată a curbei"
+      },
+      "boiler_operating_hours_total": {
+        "name": "Ore totale de funcționare a arzătorului"
       }
     },
     "binary_sensor": {

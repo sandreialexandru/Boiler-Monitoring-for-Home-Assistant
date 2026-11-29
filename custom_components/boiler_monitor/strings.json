@@ -285,6 +285,9 @@
       },
       "recommended_curve_slope": {
         "name": "Recommended curve slope"
+      },
+      "boiler_operating_hours_total": {
+        "name": "Total burner operating hours"
       }
     },
     "binary_sensor": {

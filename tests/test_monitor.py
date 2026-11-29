@@ -1367,3 +1367,42 @@ async def test_cumulative_operating_hours_source(hass: HomeAssistant, freezer):
         )
         await hass.async_block_till_done()
         assert monitor.burner_operating_hours() == expected
+
+
+def _contribution_entity_id(hass, key):
+    from homeassistant.helpers import entity_registry as er
+
+    registry = er.async_get(hass)
+    matches = [
+        entity.entity_id
+        for entity in registry.entities.values()
+        if entity.platform == "boiler_monitor"
+        and entity.unique_id.endswith("_" + key)
+    ]
+    assert len(matches) == 1, (key, matches)
+    return matches[0]
+
+
+
+async def test_operating_hours_entity_registration(
+    hass: HomeAssistant, freezer
+):
+    freezer.move_to("2026-11-10 08:00:30+02:00")
+    temps(hass)
+    entity = "sensor.test_runtime_counter"
+    hass.states.async_set(
+        entity, 3569, {"unit_of_measurement": "h"}
+    )
+    await burner(hass, False)
+    await setup(
+        hass,
+        {**DATA, "burner_operating_hours_entity": entity},
+        {**OPTIONS, "notify_service": ""},
+    )
+
+    result = st(
+        hass, _contribution_entity_id(hass, "boiler_operating_hours_total")
+    )
+    assert float(result.state) == 3569
+    assert result.attributes["unit_of_measurement"] == "h"
+    assert result.attributes["state_class"] == "total_increasing"

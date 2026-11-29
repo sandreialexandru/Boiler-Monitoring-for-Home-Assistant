@@ -711,3 +711,7 @@ Supported source units: h, min and s.
 
 This counter is independent of observed heating-cycle runtime.
 It may also include domestic hot water operation.
+
+The cumulative runtime is also exposed as a dedicated Home
+Assistant duration sensor with a total-increasing state class.
+It does not replace the monitor's observed daily heating runtime.
