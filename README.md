@@ -710,3 +710,9 @@ are not silently replaced by zero.
 
 The existing heating-cycle energy accounting remains unchanged.
 This is not a whole-system or fuel-energy meter.
+
+Direct thermal power takes precedence over modulation.
+If the direct source is unavailable, the current power is unknown;
+the integration does not silently switch to the modulation estimate.
+Energy totals still represent sampled heating-cycle energy and
+may be incomplete when the source is unavailable.

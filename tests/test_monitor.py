@@ -1369,3 +1369,36 @@ async def test_direct_thermal_power_source(hass: HomeAssistant, freezer):
         )
         await hass.async_block_till_done()
         assert monitor.heat_power() == expected
+
+
+async def test_direct_power_entities_without_modulation(
+    hass: HomeAssistant, freezer
+):
+    freezer.move_to("2026-11-10 08:00:30+02:00")
+    temps(hass)
+    entity = "sensor.test_direct_power_only"
+    hass.states.async_set(
+        entity, 4850, {"unit_of_measurement": "W"}
+    )
+    await burner(hass, False)
+
+    data = {
+        k: v for k, v in DATA.items()
+        if k not in (
+            "modulation_entity", "max_power_kw", "min_power_kw"
+        )
+    }
+    data["thermal_power_entity"] = entity
+
+    entry = await setup(
+        hass, data, {**OPTIONS, "notify_service": ""}
+    )
+
+    assert entry.runtime_data.has_power
+
+    power = st(hass, "sensor.centrala_heat_power")
+    assert float(power.state) == pytest.approx(4.8, abs=0.11)
+    assert power.attributes["unit_of_measurement"] == "kW"
+
+    assert hass.states.get("sensor.centrala_heat_energy_today") is not None
+    assert hass.states.get("sensor.centrala_modulation") is None

@@ -16,12 +16,12 @@ from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from .const import (
+    CONF_THERMAL_POWER,
     CONF_DHW,
     CONF_FLAME,
     CONF_FLOW_SETPOINT,
     CONF_GAS,
     CONF_MODULATION,
-    CONF_POWER_MAX,
     CONF_STARTS,
     CONF_FLOW_TEMP,
     CONF_INDOOR_TEMPS,
@@ -244,6 +244,7 @@ class BoilerStatusSensor(BoilerEntity, SensorEntity):
                 "power": bool(m.has_power),
                 "starts": cfg.get(CONF_STARTS),
                 "gas": cfg.get(CONF_GAS),
+                "thermal_power": cfg.get(CONF_THERMAL_POWER),
                 "flow": cfg.get(CONF_FLOW_TEMP),
                 "return": cfg.get(CONF_RETURN_TEMP),
                 "outdoor": m.outdoor_source,
@@ -258,6 +259,7 @@ class BoilerStatusSensor(BoilerEntity, SensorEntity):
                 "return": m.source_unit(CONF_RETURN_TEMP),
                 "setpoint": m.source_unit(CONF_FLOW_SETPOINT),
                 "gas": m.source_unit(CONF_GAS),
+                "thermal_power": m.source_unit(CONF_THERMAL_POWER),
             },
             "timeline": m.timeline(24),
             "demand_timeline": m.demand_timeline(24) if m.has_flame else [],

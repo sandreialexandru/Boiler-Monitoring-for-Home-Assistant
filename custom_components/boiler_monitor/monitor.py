@@ -495,7 +495,7 @@ class BoilerMonitor:
         return bool(self.cfg.get(CONF_MODULATION)) and _f(self.cfg.get(CONF_POWER_MAX)) not in (None, 0.0)
 
     def heat_power(self) -> float | None:
-        """Heat output now in kW: modulation x maximum power, never below the minimum."""
+        """Heat output in kW from a direct sensor or the modulation estimate."""
         if self.cfg.get(CONF_THERMAL_POWER):
             entity = self.cfg[CONF_THERMAL_POWER]
             value = self._state_val(entity)
