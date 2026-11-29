@@ -1339,3 +1339,31 @@ async def test_heat_loss_from_gas_meter_in_kwh(hass: HomeAssistant, freezer):
     assert hl["free_gains_w"] == pytest.approx(300, abs=40)
     # the simple ratio includes the free heat, so it is a little lower
     assert 120 < float(st(hass, "sensor.centrala_heat_loss").state) < 150
+
+
+async def test_cumulative_operating_hours_source(hass: HomeAssistant, freezer):
+    freezer.move_to("2026-11-10 08:00:30+02:00")
+    temps(hass)
+    entity = "sensor.test_operating_hours"
+    hass.states.async_set(entity, 3569, {"unit_of_measurement": "h"})
+    await burner(hass, False)
+    entry = await setup(
+        hass,
+        {**DATA, "burner_operating_hours_entity": entity},
+        {**OPTIONS, "notify_service": ""},
+    )
+    monitor = entry.runtime_data
+    assert monitor.burner_operating_hours() == 3569
+    for value, unit, expected in (
+        (120, "min", 2),
+        (7200, "s", 2),
+        (0, "h", 0),
+        (-1, "h", None),
+        ("unavailable", "h", None),
+        (123, "kWh", None),
+    ):
+        hass.states.async_set(
+            entity, value, {"unit_of_measurement": unit}
+        )
+        await hass.async_block_till_done()
+        assert monitor.burner_operating_hours() == expected

@@ -26,7 +26,8 @@
           "max_power_kw": "Puterea maximă de încălzire a centralei (kW) – opțional",
           "min_power_kw": "Puterea minimă de încălzire a centralei (kW) – opțional",
           "burner_starts_entity": "Contor porniri arzător al centralei – opțional",
-          "gas_entity": "Contor gaz (consum total) – opțional"
+          "gas_entity": "Contor gaz (consum total) – opțional",
+          "burner_operating_hours_entity": "Contor cumulativ al orelor de funcționare"
         },
         "data_description": {
           "name": "Un nume pentru această centrală. Se folosește pentru dispozitiv și pentru ID-urile entităților, ex. „Centrala” creează sensor.centrala_status.",
@@ -50,7 +51,8 @@
           "max_power_kw": "Puterea nominală de încălzire la 100 % modulație, din plăcuța sau manualul centralei (ex. 24). Necesară pentru putere și kWh.",
           "min_power_kw": "Puterea la modulația minimă (ex. 3,5). Opțional: dacă e completată, puterea estimată nu coboară sub ea cât timp arde.",
           "burner_starts_entity": "Un contor de porniri ale arzătorului raportat chiar de centrală (OpenTherm, ems-esp, ebusd). E mai exact decât numărarea releului și se folosește pentru pornirile de azi și pornirile pe oră de cerere.",
-          "gas_entity": "Un contor de gaz crescător (m³ sau kWh), ex. de la un cititor de contor. Activează gazul de azi și gazul pe grad-zi. Resetarea contorului este detectată și ignorată."
+          "gas_entity": "Un contor de gaz crescător (m³ sau kWh), ex. de la un cititor de contor. Activează gazul de azi și gazul pe grad-zi. Resetarea contorului este detectată și ignorată.",
+          "burner_operating_hours_entity": "Contor cumulativ al orelor de funcționare"
         }
       },
       "reconfigure": {
@@ -76,7 +78,8 @@
           "max_power_kw": "Puterea maximă de încălzire a centralei (kW) – opțional",
           "min_power_kw": "Puterea minimă de încălzire a centralei (kW) – opțional",
           "burner_starts_entity": "Contor porniri arzător al centralei – opțional",
-          "gas_entity": "Contor gaz (consum total) – opțional"
+          "gas_entity": "Contor gaz (consum total) – opțional",
+          "burner_operating_hours_entity": "Contor cumulativ al orelor de funcționare"
         },
         "data_description": {
           "burner_entity": "Entitatea care este ON cât arde arzătorul sau cât există cerere de căldură. Poate fi un switch (de ex. releul ESPHome care comandă centrala), un binary_sensor (flacără), un input_boolean, o entitate climate (se folosește hvac_action) sau un senzor cu stare text. Dacă alegi și un senzor de flacără mai jos, această entitate este cererea de căldură.",
@@ -99,7 +102,8 @@
           "max_power_kw": "Puterea nominală de încălzire la 100 % modulație, din plăcuța sau manualul centralei (ex. 24). Necesară pentru putere și kWh.",
           "min_power_kw": "Puterea la modulația minimă (ex. 3,5). Opțional: dacă e completată, puterea estimată nu coboară sub ea cât timp arde.",
           "burner_starts_entity": "Un contor de porniri ale arzătorului raportat chiar de centrală (OpenTherm, ems-esp, ebusd). E mai exact decât numărarea releului și se folosește pentru pornirile de azi și pornirile pe oră de cerere.",
-          "gas_entity": "Un contor de gaz crescător (m³ sau kWh), ex. de la un cititor de contor. Activează gazul de azi și gazul pe grad-zi. Resetarea contorului este detectată și ignorată."
+          "gas_entity": "Un contor de gaz crescător (m³ sau kWh), ex. de la un cititor de contor. Activează gazul de azi și gazul pe grad-zi. Resetarea contorului este detectată și ignorată.",
+          "burner_operating_hours_entity": "Contor cumulativ al orelor de funcționare"
         },
         "description": "Obligatorii: entitatea arzătorului (sau a cererii de căldură), senzorii de temperatură interioară și o sursă pentru temperatura exterioară (senzor exterior sau entitate weather). Restul sunt opționale: fiecare senzor adăugat activează rapoartele care au nevoie de el, iar rapoartele al căror senzor lipsește pur și simplu nu se creează."
       }
