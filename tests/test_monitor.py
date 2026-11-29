@@ -1339,3 +1339,78 @@ async def test_heat_loss_from_gas_meter_in_kwh(hass: HomeAssistant, freezer):
     assert hl["free_gains_w"] == pytest.approx(300, abs=40)
     # the simple ratio includes the free heat, so it is a little lower
     assert 120 < float(st(hass, "sensor.centrala_heat_loss").state) < 150
+
+
+async def test_hydraulic_power_source(hass: HomeAssistant, freezer):
+    freezer.move_to("2026-11-10 08:00:30+02:00")
+    temps(hass, flow=50, ret=40)
+    entity = "sensor.test_volume_flow"
+    hass.states.async_set(entity, 500, {"unit_of_measurement": "l/h"})
+    await burner(hass, False)
+    entry = await setup(
+        hass,
+        {**DATA, "volume_flow_entity": entity},
+        {**OPTIONS, "notify_service": ""},
+    )
+    monitor = entry.runtime_data
+    assert monitor.volume_flow_lph() == 500
+    assert monitor.hydraulic_power_kw() == pytest.approx(5.815)
+
+    for value, unit, expected in (
+        (10, "l/min", 600),
+        (0.5, "m³/h", 500),
+        (0, "l/h", 0),
+        (-1, "l/h", None),
+        ("unavailable", "l/h", None),
+        (500, "W", None),
+    ):
+        hass.states.async_set(
+            entity, value, {"unit_of_measurement": unit}
+        )
+        await hass.async_block_till_done()
+        assert monitor.volume_flow_lph() == expected
+
+    hass.states.async_set(entity, 500, {"unit_of_measurement": "l/h"})
+    temps(hass, flow=35, ret=40)
+    assert monitor.hydraulic_power_kw() is None
+
+
+def _contribution_entity_id(hass, key):
+    from homeassistant.helpers import entity_registry as er
+
+    registry = er.async_get(hass)
+    matches = [
+        entity.entity_id
+        for entity in registry.entities.values()
+        if entity.platform == "boiler_monitor"
+        and entity.unique_id.endswith("_" + key)
+    ]
+    assert len(matches) == 1, (key, matches)
+    return matches[0]
+
+
+
+async def test_hydraulic_entity_registration(
+    hass: HomeAssistant, freezer
+):
+    freezer.move_to("2026-11-10 08:00:30+02:00")
+    temps(hass, flow=50, ret=40)
+    entity = "sensor.test_hydraulic_flow"
+    hass.states.async_set(
+        entity, 500, {"unit_of_measurement": "L/h"}
+    )
+    await burner(hass, False)
+
+    await setup(
+        hass,
+        {**DATA, "volume_flow_entity": entity},
+        {**OPTIONS, "notify_service": ""},
+    )
+
+    flow = st(hass, _contribution_entity_id(hass, "volume_flow_lph"))
+    power = st(hass, _contribution_entity_id(hass, "hydraulic_power_kw"))
+
+    assert float(flow.state) == 500
+    assert flow.attributes["unit_of_measurement"] == "L/h"
+    assert float(power.state) == pytest.approx(5.815, abs=0.02)
+    assert power.attributes["unit_of_measurement"] == "kW"

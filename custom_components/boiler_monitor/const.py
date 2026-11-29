@@ -25,6 +25,7 @@ CONF_MODULATION = "modulation_entity"  # burner modulation, %
 CONF_POWER_MAX = "max_power_kw"  # heat output at 100 % modulation, kW
 CONF_POWER_MIN = "min_power_kw"  # heat output at the lowest modulation, kW
 CONF_STARTS = "burner_starts_entity"  # the boiler's own ignition counter
+CONF_VOLUME_FLOW = "volume_flow_entity"
 CONF_GAS = "gas_entity"  # gas meter (total increasing), m³ or kWh
 CONF_THERMOREG_STATE = "thermoregulation_on_state"
 # pseudo-key: an outdoor sensor OR a weather entity

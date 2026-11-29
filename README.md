@@ -699,3 +699,22 @@ For every steady hour (thermostat setting unchanged) in which the burner ran at 
 - Rooms at the setting while the burner runs only part of the hour → the recommended flow is lower: the boiler would run longer at a lower temperature, which is what weather compensation is for.
 
 On the boiler, change the slope by the factor shown, then the offset until its flow target at the current outdoor temperature matches the recommended line. Re-check after a few days.
+
+
+### Hydraulic diagnostics
+
+An optional `volume_flow_entity` accepts l/h, l/min or m³/h.
+
+Status statistics include `volume_flow_lph` and
+`hydraulic_power_kw`. The latter estimates water-side thermal
+power from volume flow and flow/return temperature difference:
+
+    P [kW] = flow [l/h] × delta T [K] × 1.163 / 1000
+
+This approximation assumes water and representative temperature
+measurements. It is not a calibrated heat meter and is not
+automatically added to the energy totals.
+
+Both volume flow and estimated hydraulic power are exposed
+as dedicated Home Assistant measurement sensors. The hydraulic
+power entity requires both flow and return temperature sources.

@@ -16,6 +16,7 @@ from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from .const import (
+    CONF_VOLUME_FLOW,
     CONF_DHW,
     CONF_FLAME,
     CONF_FLOW_SETPOINT,
@@ -55,6 +56,8 @@ class BoilerSensorDescription(SensorEntityDescription):
 
 
 SENSORS: tuple[BoilerSensorDescription, ...] = (
+    BoilerSensorDescription(key="hydraulic_power_kw", stat="hydraulic_power_kw", translation_key="hydraulic_power_kw", icon="mdi:radiator", device_class=SensorDeviceClass.POWER, state_class=M, native_unit_of_measurement=UnitOfPower.KILO_WATT, suggested_display_precision=2),
+    BoilerSensorDescription(key="volume_flow_lph", stat="volume_flow_lph", translation_key="volume_flow_lph", icon="mdi:waves-arrow-right", device_class=SensorDeviceClass.VOLUME_FLOW_RATE, state_class=M, native_unit_of_measurement="L/h", suggested_display_precision=1),
     BoilerSensorDescription(key="cycles_today", stat="cycles_today", translation_key="cycles_today", icon="mdi:counter", native_unit_of_measurement="cycles"),
     BoilerSensorDescription(key="short_cycles_today", stat="short_cycles_today", translation_key="short_cycles_today", icon="mdi:sync-alert", native_unit_of_measurement="cycles"),
     BoilerSensorDescription(key="cycles_per_hour", stat="cycles_per_hour", translation_key="cycles_per_hour", icon="mdi:repeat", state_class=M, native_unit_of_measurement="cycles/h", suggested_display_precision=2),
@@ -104,6 +107,8 @@ STATUS_DESC = SensorEntityDescription(
 
 # Needed by entities that don't depend on optional sensors
 REQUIRES: dict[str, tuple[str, ...]] = {
+    "hydraulic_power_kw": (CONF_VOLUME_FLOW, CONF_FLOW_TEMP, CONF_RETURN_TEMP),
+    "volume_flow_lph": (CONF_VOLUME_FLOW,),
     "condensing_ratio": (CONF_RETURN_TEMP,),
     "heat_power": (CONF_MODULATION, CONF_POWER_MAX),
     "energy_today": (CONF_MODULATION, CONF_POWER_MAX),
@@ -242,6 +247,7 @@ class BoilerStatusSensor(BoilerEntity, SensorEntity):
                 "power": bool(m.has_power),
                 "starts": cfg.get(CONF_STARTS),
                 "gas": cfg.get(CONF_GAS),
+                "volume_flow": cfg.get(CONF_VOLUME_FLOW),
                 "flow": cfg.get(CONF_FLOW_TEMP),
                 "return": cfg.get(CONF_RETURN_TEMP),
                 "outdoor": m.outdoor_source,
@@ -256,6 +262,7 @@ class BoilerStatusSensor(BoilerEntity, SensorEntity):
                 "return": m.source_unit(CONF_RETURN_TEMP),
                 "setpoint": m.source_unit(CONF_FLOW_SETPOINT),
                 "gas": m.source_unit(CONF_GAS),
+                "volume_flow": m.source_unit(CONF_VOLUME_FLOW),
             },
             "timeline": m.timeline(24),
             "demand_timeline": m.demand_timeline(24) if m.has_flame else [],
