@@ -79,6 +79,34 @@ comfort_title: "Comfort vs outdoor", heat_title: "Warming up the house",
     heat_rate_l: "per °C at {o} °C outside", heat_pre_l: "to reach {t} °C now", heat_reached: "already at {t} °C",
     heat_events: "{n} warm-ups measured", tt_rise: "Rose", tt_took: "Took", tt_rate: "Per °C",
     tt_running: "running", tt_short: "short cycle", tt_from: "Off before", tt_noburn: "not burning this hour",
+    how: "How to read this",
+    tl_in: "Indoor vs set", tl_boiler: "Flow, return and burner",
+    l_room: "indoor", l_set: "set on thermostat", l_gap: "below set", l_cond: "condensing limit", l_short: "short cycle", l_demnf: "demand, flame off",
+    tl_find: "Last 24 h: at the set temperature {p}% of the time · burner on {b}% · condensing {c}%",
+    tl_find_nr: "Last 24 h: burner on {b}% · condensing {c}%",
+    tl_v_ok: "The boiler kept up.",
+    tl_v_flow: "While the rooms were below the set temperature the burner ran almost non-stop: the flow is too low for this cold.",
+    tl_v_other: "The rooms stayed below the set temperature while the burner was often off: check the thermostat, its hysteresis and the schedule.",
+    tl_how: "Top: the room temperature (solid line) against the temperature set on the thermostat (dotted line, with the steps of the schedule). Red areas show how far the rooms were more than 0.5 °C below the set temperature. Bottom: flow (orange) and return (blue). An orange background means the burner was on, light red a short cycle, grey that the thermostat asked for heat while the flame was off. The green dotted line is the condensing limit: while the return stays below it, the boiler recovers heat from the flue gas and burns less gas. Drag to zoom, tap for values.",
+    cth: "condensing",
+    hd_title: "Use per degree-day, last 14 days", hd_unit_burn: "min burn / degree-day", hd_unit_kwh: "kWh / degree-day", hd_unit_gas: "{u} / degree-day",
+    hd_find_same: "Yesterday: {v} {u}, close to your usual ({m})", hd_find_up: "Yesterday: {v} {u}, {p}% above your usual ({m})",
+    hd_find_down: "Yesterday: {v} {u}, {p}% below your usual ({m})", hd_find_none: "Not enough cold days yet to compare",
+    hd_usual: "usual", hd_mild: "mild", hd_today: "today, so far",
+    hd_how: "A degree-day is one degree below 18 °C outside, for one day. Dividing the day's use by its degree-days makes a cold day and a mild day comparable, so the bars should all be about the same height. An orange bar (more than 20% above your usual) is a day the house needed more than usual for the same weather: a window left open, the neighbours without heating, a changed schedule. Days around 15 °C or warmer aren't compared, as the use is too small to mean much. The number under each bar is the day's mean outdoor temperature.",
+    corr_how: "Each dot is one day: burn time against the day's mean outdoor temperature. The line is the trend; where it reaches zero is the balance point, the outdoor temperature above which the house needs no heating.",
+    cv_find_ok: "The curve fits the house", cv_find_low: "The flow is about {d0} °C too low at 0 °C and {d10} °C at −10 °C",
+    cv_find_high: "The flow is about {d0} °C too high at 0 °C and {d10} °C at −10 °C",
+    l_curve: "your curve", l_need: "what the house needs", l_pts: "flow asked, per hour", l_now: "now",
+    cv_how: "Across: the outdoor temperature. Up: the flow temperature. The grey dots are the flow the boiler asked for, hour by hour; the blue line is your curve, worked out from them. The green line is the flow the house would have needed to stay at the set temperature, worked out from the hours the burner ran. While the two lines overlap the curve is right. Green above blue: the flow is too low and the house falls behind in the cold. Green below blue: the flow is higher than needed. The ring shows where you are now.",
+    cf_title: "Indoor vs set, by outdoor temperature",
+    cf_find_ok: "The house holds the set temperature in every weather",
+    cf_find_cold_flow: "{r}: the rooms stay {g} °C below set while the burner runs {d}% of the time, so the flow is too low there",
+    cf_find_cold: "{r}: the rooms stay {g} °C below set, and the burner isn't running non-stop, so look at the thermostat or the schedule",
+    cf_find_warm: "{r}: the rooms go {g} °C above set, so the flow is higher than needed there",
+    cf_lt: "below {a} °C", cf_ge: "{a} °C and above", cf_rng: "{a} to {b} °C", cf_hours: "{n} h · burner {d}%",
+    cf_how: "Each row is a range of outdoor temperature. The bar shows how far, on average, the rooms stayed below (left, red) or above (right, orange) the set temperature in those hours; within ±0.5 °C counts as fine. Only steady hours are used, without schedule changes. Red bars only in the cold mean the curve slope is too low; red bars in every weather mean the whole curve (the offset) is too low.",
+    hu_how: "Each dot is one warm-up after a pause: the minutes the house needed per degree, against the outdoor temperature. The line is the trend. Lower is better; it's normal to take longer in the cold.",
   },
   ro: {
     heating: "Încălzește", idle: "În așteptare", off_season: "În afara sezonului", unavailable: "Indisponibil", demand: "Cerere, flacără stinsă", hot_water: "Apă caldă",
@@ -143,6 +171,34 @@ comfort_title: "Confort vs exterior", heat_title: "Încălzirea casei",
     heat_rate_l: "pe °C la {o} °C afară", heat_pre_l: "până la {t} °C, de acum", heat_reached: "deja la {t} °C",
     heat_events: "{n} încălziri măsurate", tt_rise: "A crescut", tt_took: "A durat", tt_rate: "Pe °C",
     tt_running: "în curs", tt_short: "ciclu scurt", tt_from: "Pauză înainte", tt_noburn: "nu a ars în ora asta",
+    how: "Cum citești graficul",
+    tl_in: "Interior față de setat", tl_boiler: "Tur, retur și arzător",
+    l_room: "interior", l_set: "setat pe termostat", l_gap: "sub setat", l_cond: "prag de condensare", l_short: "ciclu scurt", l_demnf: "cerere, flacără stinsă",
+    tl_find: "Ultimele 24 h: la temperatura setată {p}% din timp · arzător pornit {b}% · condensare {c}%",
+    tl_find_nr: "Ultimele 24 h: arzător pornit {b}% · condensare {c}%",
+    tl_v_ok: "Centrala a făcut față.",
+    tl_v_flow: "Cât timp camerele au fost sub temperatura setată, arzătorul a mers aproape continuu: turul e prea mic pentru frigul de afară.",
+    tl_v_other: "Camerele au rămas sub temperatura setată cu arzătorul des oprit: verifică termostatul, histerezisul lui și programul.",
+    tl_how: "Sus: temperatura din casă (linia plină) față de cea setată pe termostat (linia punctată, cu treptele programului). Zonele roșii arată cât a stat casa sub setat cu mai mult de 0,5 °C. Jos: turul (portocaliu) și returul (albastru). Fundalul portocaliu înseamnă că arzătorul ardea, roșu deschis un ciclu scurt, gri că termostatul cerea căldură dar flacăra era stinsă. Linia verde punctată e pragul de condensare: cât timp returul stă sub ea, centrala recuperează căldura din gazele arse și consumă mai puțin gaz. Trage pe grafic pentru zoom, atinge pentru valori.",
+    cth: "condensare",
+    hd_title: "Consum pe grad-zi, ultimele 14 zile", hd_unit_burn: "min ardere / grad-zi", hd_unit_kwh: "kWh / grad-zi", hd_unit_gas: "{u} / grad-zi",
+    hd_find_same: "Ieri: {v} {u}, aproape de obișnuitul tău ({m})", hd_find_up: "Ieri: {v} {u}, cu {p}% peste obișnuitul tău ({m})",
+    hd_find_down: "Ieri: {v} {u}, cu {p}% sub obișnuitul tău ({m})", hd_find_none: "Încă nu sunt destule zile reci pentru comparație",
+    hd_usual: "obișnuit", hd_mild: "blând", hd_today: "azi, până acum",
+    hd_how: "Un grad-zi înseamnă un grad sub 18 °C afară, timp de o zi. Împărțind consumul zilei la gradele-zi, o zi rece și una blândă devin comparabile, deci barele ar trebui să fie cam la aceeași înălțime. O bară portocalie (cu peste 20% peste obișnuit) e o zi în care casa a cerut mai mult decât de obicei pentru aceeași vreme: un geam lăsat deschis, vecinii fără căldură, un program schimbat. Zilele de pe la 15 °C în sus nu se compară, pentru că acolo consumul e prea mic ca să conteze. Numărul de sub fiecare bară e temperatura medie de afară din ziua aceea.",
+    corr_how: "Fiecare punct e o zi: timpul de ardere în funcție de temperatura medie de afară. Linia arată tendința; unde ajunge la zero e punctul de echilibru, temperatura de afară peste care casa nu mai are nevoie de încălzire.",
+    cv_find_ok: "Curba e potrivită pentru casă", cv_find_low: "Turul e cu ~{d0} °C prea mic la 0 °C și cu ~{d10} °C la −10 °C",
+    cv_find_high: "Turul e cu ~{d0} °C prea mare la 0 °C și cu ~{d10} °C la −10 °C",
+    l_curve: "curba ta", l_need: "ce îi trebuie casei", l_pts: "tur cerut, pe oră", l_now: "acum",
+    cv_how: "Pe orizontală e temperatura de afară, pe verticală turul. Punctele gri sunt turul cerut de centrală, oră de oră, iar linia albastră e curba ta, calculată din ele. Linia verde e turul de care ar fi avut nevoie casa ca să stea la temperatura setată, calculat din orele în care arzătorul a mers. Cât timp cele două linii se suprapun, curba e bună. Verde deasupra albastrului: turul e prea mic și casa rămâne în urmă pe frig. Verde sub albastru: turul e mai mare decât trebuie. Cercul arată unde ești acum.",
+    cf_title: "Interior față de setat, după temperatura de afară",
+    cf_find_ok: "Casa ține temperatura setată pe orice vreme",
+    cf_find_cold_flow: "{r}: camerele stau cu {g} °C sub setat, cu arzătorul pornit {d}% din timp, deci acolo turul e prea mic",
+    cf_find_cold: "{r}: camerele stau cu {g} °C sub setat, iar arzătorul nu merge continuu, deci uită-te la termostat sau la program",
+    cf_find_warm: "{r}: camerele trec cu {g} °C peste setat, deci acolo turul e mai mare decât trebuie",
+    cf_lt: "Sub {a} °C", cf_ge: "De la {a} °C în sus", cf_rng: "Între {a} și {b} °C", cf_hours: "{n} h · arzător {d}%",
+    cf_how: "Fiecare rând e un interval de temperatură afară. Bara arată cu cât a stat casa, în medie, sub (stânga, roșu) sau peste (dreapta, portocaliu) temperatura setată în orele acelea; ±0,5 °C e considerat în regulă. Se folosesc doar orele stabile, fără schimbări de program. Bare roșii doar pe frig înseamnă că panta curbei e prea mică; bare roșii pe orice vreme înseamnă că toată curba (decalajul) e prea jos.",
+    hu_how: "Fiecare punct e o încălzire după o pauză: câte minute i-au trebuit casei pentru un grad, în funcție de temperatura de afară. Linia arată tendința. Mai jos e mai bine; pe frig e normal să dureze mai mult.",
   },
 };
 
@@ -405,6 +461,12 @@ class BoilerMonitorCard extends HTMLElement {
     if (isFull) delete this._zoom[id]; else this._zoom[id] = nd;
     this._hideTip();
     this._redrawPlot(id);
+    // plots sharing a time axis zoom together
+    if (cfg.link) Object.entries(this._plots).forEach(([oid, o]) => {
+      if (oid === id || o.link !== cfg.link) return;
+      if (isFull) delete this._zoom[oid]; else this._zoom[oid] = { x0: nd.x0, x1: nd.x1, y0: o.full.y0, y1: o.full.y1 };
+      this._redrawPlot(oid);
+    });
   }
 
   _zoomBy(id, factor, cx, cy) {
@@ -766,57 +828,151 @@ class BoilerMonitorCard extends HTMLElement {
     return `${health}${tempsHtml}${chart}${tiles}`;
   }
 
-  // Flow / return / target temperatures for the last 24 h, from the recorder.
+  // Flow / return / target temperatures and the room vs its set temperature, last 24 h, from the recorder.
   _fetchHistory(a) {
     const src = a.sources || {};
     const ids = [src.flow, src.return, src.setpoint].filter(Boolean);
-    if (!ids.length || !this._hass?.callWS) return;
-    const key = ids.join();
+    const th = src.thermostat;
+    if ((!ids.length && !th) || !this._hass?.callWS) return;
+    const key = [...ids, th || ""].join();
     const now = Date.now();
     if (this._histBusy || (this._hist && this._hist.key === key && now - this._hist.at < 5 * 60000)) return;
     this._histBusy = true;
     const units = a.source_units || {};
     const toC = (v, u) => (/F$/i.test(u || "") ? (v - 32) * 5 / 9 : u === "K" ? v - 273.15 : v);
+    const tsOf = (e) => e.lu ?? e.lc ?? Date.parse(e.last_updated || e.last_changed) / 1000;
     const conv = (res, id, u) => (id ? (res?.[id] || []) : [])
-      .map((e) => [e.lu ?? e.lc ?? Date.parse(e.last_updated || e.last_changed) / 1000, toC(parseFloat(e.s ?? e.state), u)])
+      .map((e) => [tsOf(e), toC(parseFloat(e.s ?? e.state), u)])
       .filter((p) => Number.isFinite(p[0]) && Number.isFinite(p[1]));
-    this._hass.callWS({
-      type: "history/history_during_period",
-      start_time: new Date(now - 24 * 3600 * 1000).toISOString(),
-      entity_ids: ids, minimal_response: true, no_attributes: true, significant_changes_only: false,
-    }).then((res) => {
-      this._hist = { at: now, key, flow: conv(res, src.flow, units.flow), ret: conv(res, src.return, units.return), tgt: conv(res, src.setpoint, units.setpoint) };
-    }).catch(() => {
-      this._hist = { at: now, key, flow: [], ret: [], tgt: [] };
+    // the thermostat's room and set temperatures live in its attributes
+    const attr = (res, name) => (th ? (res?.[th] || []) : [])
+      .map((e) => [tsOf(e), parseFloat((e.a || e.attributes || {})[name])])
+      .filter((p) => Number.isFinite(p[0]) && Number.isFinite(p[1]));
+    const start = new Date(now - 24 * 3600 * 1000).toISOString();
+    const q = (entity_ids, withAttrs) => (entity_ids.length ? this._hass.callWS({
+      type: "history/history_during_period", start_time: start, entity_ids,
+      minimal_response: !withAttrs, no_attributes: !withAttrs, significant_changes_only: false,
+    }).catch(() => ({})) : Promise.resolve({}));
+    Promise.all([q(ids, false), q(th ? [th] : [], true)]).then(([res, tres]) => {
+      this._hist = { at: now, key, flow: conv(res, src.flow, units.flow), ret: conv(res, src.return, units.return),
+        tgt: conv(res, src.setpoint, units.setpoint), room: attr(tres, "current_temperature"), set: attr(tres, "temperature") };
     }).finally(() => {
       this._histBusy = false;
       if (this._tab === "now" || this._config.tabs === false) this._render();
     });
   }
 
+  // "Now" chart: two bands on one time axis. Top: is the house at the set temperature?
+  // Bottom: flow / return, when the burner ran, and the condensing limit.
   _tl24(a) {
     const t = this._t;
+    const s = a.stats || {};
     this._fetchHistory(a);
     const now = Date.now() / 1000, t0 = now - 24 * 3600;
-    const H = this._hist || { flow: [], ret: [], tgt: [] };
+    const H = this._hist || { flow: [], ret: [], tgt: [], room: [], set: [] };
     const live = (arr, v) => (v == null ? arr : [...arr, [now, v]]);
     const flow = live(H.flow, a.flow), ret = live(H.ret, a.return);
+    const room = live(H.room || [], a.room ?? null), setp = live(H.set || [], a.thermostat_setpoint);
     const segs = (a.timeline || []).map(([st, en, sh, inf]) => ({ s: st, e: en ?? now, sh, inf, live: en == null }));
     const dems = (a.demand_timeline || []).map(([st, en]) => ({ s: st, e: en ?? now }));
     // the boiler reports a meaningless target while idle: keep it only while heating
     const active = dems.length ? dems : segs;
     const inAct = (ts) => active.some((x) => ts >= x.s && ts <= x.e);
     const tgt = live(H.tgt, a.flow_target).filter(([ts, v]) => v >= 10 && v < 90 && inAct(ts));
-    const vals = [...flow, ...ret, ...tgt].filter(([ts]) => ts >= t0).map((p) => p[1]);
-    let y0 = vals.length ? Math.floor((Math.min(...vals) - 3) / 5) * 5 : 20;
-    let y1 = vals.length ? Math.ceil((Math.max(...vals) + 3) / 5) * 5 : 60;
-    if (y1 - y0 < 20) y1 = y0 + 20;
+    const thr = a.thresholds?.return ?? 55;
     const at = (arr, ts) => { let v = null; for (const p of arr) { if (p[0] > ts) break; v = p[1]; } return v; };
+    const tz = -new Date().getTimezoneOffset() * 60;
+    const xTicks = (d) => {
+      const span = d.x1 - d.x0;
+      const st = [300, 600, 900, 1800, 3600, 7200, 10800, 21600].find((v) => span / v <= 6) || 21600;
+      const out = [];
+      for (let v = Math.ceil((d.x0 + tz) / st) * st - tz; v <= d.x1; v += st) {
+        out.push([v, new Date(v * 1000).toLocaleTimeString(this._lang, { hour: "2-digit", minute: "2-digit" })]);
+      }
+      return out;
+    };
     const line = (arr, X, Y, d, cls) => {
       const pts = arr.filter(([ts], i) => ts >= d.x0 - 1800 && ts <= d.x1 + 1800 || (arr[i + 1] && arr[i + 1][0] >= d.x0));
       if (pts.length < 2) return "";
       return `<polyline class="${cls}" points="${pts.map(([ts, v]) => `${X(ts).toFixed(1)},${Y(v).toFixed(1)}`).join(" ")}"/>`;
     };
+    // a step line (the value holds until the next sample)
+    const stepPath = (arr, X, Y, d, cls) => {
+      const pts = arr.filter(([ts]) => ts <= d.x1 + 1800);
+      if (!pts.length) return "";
+      let path = "";
+      pts.forEach(([ts, v], i) => {
+        const x = X(Math.max(ts, d.x0 - 3600)).toFixed(1);
+        path += i ? ` H${x} V${Y(v).toFixed(1)}` : `M${x},${Y(v).toFixed(1)}`;
+      });
+      return `<path class="${cls}" d="${path} H${X(now).toFixed(1)}"/>`;
+    };
+
+    // ---- the verdict, worked out from the same data the chart shows
+    // time below the set temperature, and how much of that time the burner was on
+    const burnIn = (x0, x1) => segs.reduce((acc, x) => acc + Math.max(0, Math.min(x.e, x1) - Math.max(x.s, x0)), 0);
+    let below = 0, total = 0, burnBelow = 0;
+    for (let i = 0; i < room.length - 1; i++) {
+      const [ts, v] = room[i];
+      const ta = Math.max(ts, t0), t1 = Math.min(room[i + 1][0], now);
+      if (t1 <= ta) continue;
+      const sp = at(setp, ts);
+      if (sp == null) continue;
+      total += t1 - ta;
+      if (v < sp - 0.5) { below += t1 - ta; burnBelow += burnIn(ta, t1); }
+    }
+    const pAt = total >= 3600 ? Math.round(100 * (1 - below / total)) : null;
+    const burnPct = s.duty_cycle != null ? Math.round(s.duty_cycle) : null;
+    const condPct = a.sources?.return && s.condensing_ratio != null ? Math.round(s.condensing_ratio) : null;
+    const fill = (str) => str.replace("{p}", pAt).replace("{b}", burnPct ?? "–").replace("{c}", condPct ?? "–")
+      .replace(" · condensing –%", "").replace(" · condensare –%", "");
+    const find = fill(pAt != null ? t.tl_find : t.tl_find_nr);
+    let verdict = "";
+    if (pAt != null) {
+      if (pAt >= 95) verdict = t.tl_v_ok;
+      else if (pAt < 85) verdict = below && burnBelow / below >= 0.7 ? t.tl_v_flow : t.tl_v_other;
+    }
+
+    // ---- top band: room vs set
+    let top = "";
+    if (a.sources?.thermostat && room.length) {
+      const vals = [...room, ...setp].filter(([ts]) => ts >= t0).map((p) => p[1]);
+      let y0 = Math.floor(Math.min(...vals) - 0.5), y1 = Math.ceil(Math.max(...vals) + 0.5);
+      if (y1 - y0 < 3) y1 = y0 + 3;
+      const layers = (X, Y, d) => {
+        let out = "";
+        // red where the room is more than 0.5 °C below the set temperature: from the set line down to the room line
+        for (let i = 0; i < room.length - 1; i++) {
+          const [ts, v] = room[i];
+          const sp = at(setp, ts);
+          if (sp == null || v >= sp - 0.5) continue;
+          const xa = X(Math.max(ts, d.x0)), xb = X(Math.min(room[i + 1][0], d.x1));
+          if (xb <= xa) continue;
+          out += `<rect class="gap" x="${xa.toFixed(1)}" y="${Y(sp).toFixed(1)}" width="${(xb - xa).toFixed(1)}" height="${Math.max(0, Y(v) - Y(sp)).toFixed(1)}"/>`;
+        }
+        return out + stepPath(setp, X, Y, d, "lset") + line(room, X, Y, d, "lroom");
+      };
+      const hover = (ts) => {
+        const v = at(room, ts), sp = at(setp, ts);
+        if (v == null) return null;
+        return tipHtml(esc(this._fmtTs(ts, false)), [
+          [t.tt_indoor, `${fmt(v, 1)} °C`],
+          [t.tt_setpoint, sp != null ? `${fmt(sp, 1)} °C` : null],
+          sp != null ? [t.tt_gap, `${v - sp > 0 ? "+" : ""}${fmt(v - sp, 1)} °C`] : null,
+        ]);
+      };
+      top = `<div class="band">${esc(t.tl_in)}</div>` + this._plot("tlin", {
+        full: { x0: t0, x1: now, y0, y1 }, H: 112, xOnly: true, minW: 900, xGrid: true, link: "tl",
+        pad: { l: 28, r: 6, t: 8 }, xTicks, xFmt: (v) => v, yFmt: (v) => `${v}°`, layers, points: [], hover,
+      }) + `<div class="legend wrapl"><span><i class="lc room"></i>${esc(t.l_room)}</span><span><i class="lc set"></i>${esc(t.l_set)}</span><span><i class="lb gap"></i>${esc(t.l_gap)}</span></div>`;
+    }
+
+    // ---- bottom band: flow, return, burner
+    const vals = [...flow, ...ret, ...tgt].filter(([ts]) => ts >= t0).map((p) => p[1]);
+    if (a.sources?.return) vals.push(thr);
+    let y0 = vals.length ? Math.floor((Math.min(...vals) - 3) / 5) * 5 : 20;
+    let y1 = vals.length ? Math.ceil((Math.max(...vals) + 3) / 5) * 5 : 60;
+    if (y1 - y0 < 20) y1 = y0 + 20;
     const step = (X, Y, d) => active.map((iv) => {
       const inside = tgt.filter(([ts]) => ts >= iv.s && ts <= iv.e);
       if (!inside.length || iv.e < d.x0 || iv.s > d.x1) return "";
@@ -830,21 +986,15 @@ class BoilerMonitorCard extends HTMLElement {
       return `<path class="ltgt" d="${path}"/>`;
     }).join("");
     const layers = (X, Y, d) => {
-      const top = Y(d.y1), bot = Y(d.y0);
-      let out = dems.map((x) => `<rect x="${X(x.s).toFixed(1)}" y="${top}" width="${Math.max(1, X(x.e) - X(x.s)).toFixed(1)}" height="${bot - top}" class="tdem"/>`).join("");
-      out += step(X, Y, d) + line(ret, X, Y, d, "lret") + line(flow, X, Y, d, "lflow");
-      out += segs.map((x) => `<rect x="${X(x.s).toFixed(1)}" y="${bot - 7}" width="${Math.max(1.2, X(x.e) - X(x.s)).toFixed(1)}" height="6" rx="1" class="seg${x.sh ? " short" : ""}${x.inf ? " inf" : ""}${x.live ? " live" : ""}"/>`).join("");
-      return out;
-    };
-    const tz = -new Date().getTimezoneOffset() * 60;
-    const xTicks = (d) => {
-      const span = d.x1 - d.x0;
-      const st = [300, 600, 900, 1800, 3600, 7200, 10800, 21600].find((v) => span / v <= 6) || 21600;
-      const out = [];
-      for (let v = Math.ceil((d.x0 + tz) / st) * st - tz; v <= d.x1; v += st) {
-        out.push([v, new Date(v * 1000).toLocaleTimeString(this._lang, { hour: "2-digit", minute: "2-digit" })]);
+      const ty = Y(d.y1), by = Y(d.y0);
+      const rect = (x, cls) => `<rect x="${X(x.s).toFixed(1)}" y="${ty}" width="${Math.max(1, X(x.e) - X(x.s)).toFixed(1)}" height="${by - ty}" class="${cls}"/>`;
+      let out = dems.map((x) => rect(x, "tdem")).join("");
+      out += segs.map((x) => rect(x, x.sh ? "tburn short" : "tburn")).join("");
+      if (a.sources?.return) {
+        out += `<line class="cth" x1="${X(d.x0)}" x2="${X(d.x1)}" y1="${Y(thr)}" y2="${Y(thr)}"/>`;
+        out += `<text class="cthl" x="${X(d.x0) + 3}" y="${Y(thr) - 3}">${esc(t.cth)} ${fmt(thr, 0)}°</text>`;
       }
-      return out;
+      return out + step(X, Y, d) + line(ret, X, Y, d, "lret") + line(flow, X, Y, d, "lflow");
     };
     const hover = (ts) => {
       const inSeg = segs.find((x) => ts >= x.s && ts <= x.e);
@@ -852,25 +1002,33 @@ class BoilerMonitorCard extends HTMLElement {
       const f = at(flow, ts), r = at(ret, ts), g = inAct(ts) ? at(tgt, ts) : null;
       return tipHtml(esc(this._fmtTs(ts, false)), [
         [t.flow, f != null ? `${fmt(f, 1)} °C` : null],
-        [t.ret, r != null ? `${fmt(r, 1)} °C` : null],
+        [t.ret, r != null ? `${fmt(r, 1)} °C${r <= thr ? ` · ${t.cth}` : ""}` : null],
         [t.target, g != null ? `${fmt(g, 0)} °C` : null],
         [t.st_label, inSeg ? `🔥 ${t.st_burn}${inSeg.sh ? ` · ${t.tt_short}` : ""}` : inDem ? t.st_dem : t.st_idle],
         inSeg ? [t.tt_burn, durText((inSeg.e - inSeg.s) / 60)] : null,
       ]);
     };
     const plot = this._plot("tl24", {
-      full: { x0: t0, x1: now, y0, y1 }, H: 190, xOnly: true, minW: 900, xGrid: true,
-      pad: { l: 28, r: 6, t: 34 }, xTicks, xFmt: (v) => v, yFmt: (v) => `${v}°`, layers, points: [], hover,
+      full: { x0: t0, x1: now, y0, y1 }, H: 170, xOnly: true, minW: 900, xGrid: true, link: "tl",
+      pad: { l: 28, r: 6, t: 8 }, xTicks, xFmt: (v) => v, yFmt: (v) => `${v}°`, layers, points: [], hover,
     });
-    const hasT = a.sources?.flow || a.sources?.return;
     const legend = `<div class="legend wrapl">
       ${a.sources?.flow ? `<span><i class="lc flow"></i>${esc(t.l_flow)}</span>` : ""}
       ${a.sources?.return ? `<span><i class="lc ret"></i>${esc(t.l_ret)}</span>` : ""}
       ${a.sources?.setpoint ? `<span><i class="lc tgt"></i>${esc(t.l_tgt)}</span>` : ""}
+      ${a.sources?.return ? `<span><i class="lc cth"></i>${esc(t.l_cond)}</span>` : ""}
       <span><i class="lb burn"></i>${esc(t.l_flame)}</span>
-      ${dems.length ? `<span><i class="lb dem"></i>${esc(t.l_dem)}</span>` : ""}</div>`;
+      <span><i class="lb short"></i>${esc(t.l_short)}</span>
+      ${dems.length ? `<span><i class="lb dem"></i>${esc(t.l_demnf)}</span>` : ""}</div>`;
+    const hasT = a.sources?.flow || a.sources?.return;
     const note = hasT && !this._hist ? `<div class="muted small">${esc(t.no_hist)}</div>` : "";
-    return `<div class="sec">${esc(t.last24)}</div>${plot}${legend}${note}`;
+    const head = `<div class="find"><b>${esc(find)}</b>${verdict ? `<span>${esc(verdict)}</span>` : ""}</div>`;
+    return `${head}${top}<div class="band">${esc(t.tl_boiler)}</div>${plot}${legend}${note}${this._how(t.tl_how)}`;
+  }
+
+  // A folded "how to read this" note under a chart.
+  _how(text) {
+    return `<details class="how"><summary>${esc(this._t.how)}</summary><div>${esc(text)}</div></details>`;
   }
 
   _condCls(v) {
@@ -936,22 +1094,56 @@ class BoilerMonitorCard extends HTMLElement {
       acc + Math.max(0, Math.min(e ?? Date.now() / 1000, end) - Math.max(s, start)), 0);
   }
 
+  // Use per degree-day for the last 14 days: a cold day and a mild day become comparable.
   _daily(a) {
     const t = this._t;
     const days = (a.daily || []).slice(-14);
     if (!days.length) return "";
-    const max = Math.max(1, ...days.map((d) => d.burn_h));
-    const bars = days.map((d) => {
-      const h = (d.burn_h / max) * 100;
-      const dd = d.date.slice(8, 10);
-      return `<div class="bar" data-tip="${esc(this._dayTip(d))}"><div class="bv">${durShort(d.burn_h * 60)}</div>
-        <div class="bcol"><div class="bf ${d.short ? "has-short" : ""}" style="height:${h}%"></div></div>
-        <div class="bd">${dd}</div>${d.outdoor != null ? `<div class="bo">${fmt(d.outdoor, 0)}°</div>` : ""}</div>`;
+    const n = new Date();
+    const today = `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}-${String(n.getDate()).padStart(2, "0")}`;
+    const BASE = 18, MIN_HDD = 3; // degree-days below 18 °C; milder days use too little to compare
+    const gasU = a.source_units?.gas || "m³";
+    const kind = a.sources?.gas ? "gas" : a.sources?.power ? "kwh" : "burn";
+    const use = (d) => (kind === "gas" ? d.gas : kind === "kwh" ? d.kwh : d.burn_h * 60);
+    const unit = kind === "gas" ? t.hd_unit_gas.replace("{u}", gasU) : kind === "kwh" ? t.hd_unit_kwh : t.hd_unit_burn;
+    const dec = kind === "burn" ? 0 : kind === "gas" ? 3 : 2;
+    const rows = days.map((d) => {
+      const hdd = d.outdoor == null ? null : Math.max(0, BASE - d.outdoor);
+      const ok = hdd != null && hdd >= MIN_HDD && use(d) != null;
+      return { d, hdd, v: ok ? use(d) / hdd : null, today: d.date === today };
+    });
+    const full = rows.filter((r) => r.v != null && !r.today).map((r) => r.v).sort((x, y) => x - y);
+    const usual = full.length >= 3 ? full[Math.floor(full.length / 2)] : null; // median: one odd day doesn't move it
+    const max = Math.max(...rows.map((r) => r.v ?? 0), usual ?? 0, 1e-9) * 1.1;
+    const bars = rows.map((r) => {
+      const dd = r.d.date.slice(8, 10);
+      const high = usual != null && r.v != null && !r.today && r.v > usual * 1.2;
+      const tip = this._dayTip(r.d).replace("</b>", `</b><div><span>${esc(unit)}</span><span>${r.v != null ? fmt(r.v, dec) : esc(t.hd_mild)}</span></div>`);
+      const h = r.v != null ? (r.v / max) * 100 : 0;
+      return `<div class="bar" data-tip="${esc(tip)}"><div class="bv">${r.v != null ? fmt(r.v, dec) : ""}</div>
+        <div class="bcol">${r.v != null ? `<div class="bf ${high ? "high" : ""} ${r.today ? "part" : ""}" style="height:${h}%"></div>` : `<div class="bmild">${esc(t.hd_mild)}</div>`}</div>
+        <div class="bd">${dd}</div><div class="bo">${r.d.outdoor != null ? `${fmt(r.d.outdoor, 0)}°` : ""}</div></div>`;
     }).join("");
-    return `<div class="sec">${esc(t.days)} <span class="muted">· ${esc(t.burn_h)}</span></div><div class="bars">${bars}</div>`;
+    const usualLine = usual != null
+      ? `<div class="busual" style="top:${(12 + 82 * (1 - usual / max)).toFixed(1)}px"><span>${esc(t.hd_usual)} ${fmt(usual, dec)}</span></div>` : "";
+    // the finding: the last complete day against the usual
+    const last = [...rows].reverse().find((r) => !r.today && r.v != null);
+    let find = t.hd_find_none;
+    if (usual != null && last) {
+      const p = Math.round((last.v / usual - 1) * 100);
+      const key = Math.abs(p) < 10 ? "hd_find_same" : p > 0 ? "hd_find_up" : "hd_find_down";
+      find = t[key].replace("{v}", fmt(last.v, dec)).replace("{u}", unit).replace("{p}", Math.abs(p)).replace("{m}", fmt(usual, dec));
+      if (last.d.date !== rows.filter((r) => !r.today).slice(-1)[0]?.d.date) find = find.replace(/^[^:]+:/, `${this._fmtDay(last.d.date)}:`);
+    }
+    return `<div class="sec">${esc(t.hd_title)}</div><div class="find"><b>${esc(find)}</b></div>
+      <div class="bars hdd">${usualLine}${bars}</div>
+      <div class="legend wrapl"><span><i class="lb hddb"></i>${esc(unit)}</span><span><i class="lb high"></i>&gt; +20%</span>${
+        rows.some((r) => r.today && r.v != null) ? `<span><i class="lb part"></i>${esc(t.hd_today)}</span>` : ""}</div>
+      ${this._how(t.hd_how)}`;
   }
 
-  // Heating curve (weather compensation) or fixed flow chart: flow °C vs outdoor °C.
+  // Heating curve: the curve you have (fitted from the flow the boiler asked for)
+  // against the flow the house needed to stay at the set temperature.
   _curve(a) {
     const t = this._t;
     const s = a.stats || {};
@@ -963,48 +1155,57 @@ class BoilerMonitorCard extends HTMLElement {
       mode ? ` <span class="mchip ${fixed ? "fixed" : "curve"}">${esc(fixed ? t.mode_fixed : t.mode_curve)}</span>` : ""}</div>`;
     if (!pts.length) return `${title}<div class="muted small">${esc(t.no_points)}</div>`;
 
+    const fit = a.curve_fit;
+    const adv = a.curve_advice;
+    const rec = adv?.recommended;
+    // the finding, from the advice the integration already worked out
+    let find = "";
+    if (adv && rec && adv.now) {
+      const d0 = rec.at_0 - adv.now.at_0, d10 = rec.at_minus_10 - adv.now.at_minus_10;
+      if (Math.abs(adv.delta_at_mean) < 1) find = t.cv_find_ok;
+      else find = (d0 + d10 > 0 ? t.cv_find_low : t.cv_find_high).replace("{d0}", fmt(Math.abs(d0), 0)).replace("{d10}", fmt(Math.abs(d10), 0));
+    }
+
     const xs = pts.map((p) => p[0]);
     let xmin = Math.floor(Math.min(...xs) - 1), xmax = Math.ceil(Math.max(...xs) + 1);
     if (!fixed) { xmin = Math.min(xmin, -10); xmax = Math.max(xmax, 15); }
-    const ys = pts.flatMap((p) => [p[1], p[2]]).filter((v) => v != null);
+    const ys = pts.map((p) => p[1]).filter((v) => v != null);
     if (a.flow_target != null) ys.push(a.flow_target);
-    const fit = a.curve_fit;
     if (!fixed && fit) ys.push(fit.intercept + fit.raw_slope * xmin, fit.intercept + fit.raw_slope * xmax);
-    const rec = a.curve_advice?.recommended;
     if (rec) ys.push(rec.at_0 - rec.slope * xmin, rec.at_0 - rec.slope * xmax);
     let ymin = Math.floor((Math.min(...ys) - 3) / 5) * 5, ymax = Math.ceil((Math.max(...ys) + 3) / 5) * 5;
     if (ymax - ymin < 15) ymax = ymin + 15;
 
-    const n = pts.length;
-    const op = (i) => (0.3 + 0.7 * (i + 1) / n).toFixed(2);
     const hourTip = (p) => tipHtml(
       p[4] != null ? esc(`${this._fmtTs(p[4])} – ${this._fmtTs(p[4] + 3600, false)}`) : "",
       [
         [t.tt_outdoor, `${fmt(p[0], 1)} °C`],
         [t.tt_target, `${fmt(p[1], 1)} °C`],
         [t.tt_actual, p[2] != null ? `${fmt(p[2], 1)} °C` : t.tt_noburn],
-        p[2] != null ? [t.tt_diff, `${p[2] - p[1] > 0 ? "+" : ""}${fmt(p[2] - p[1], 1)} °C`] : null,
-        [t.tt_mode, p[3] === 1 ? t.mode_curve : t.mode_fixed],
       ]);
-    const points = [
-      ...(fixed ? [] : pts.map((p, i) => ({ x: p[0], y: p[1], cls: "dot", op: op(i), tip: hourTip(p) }))),
-      ...pts.filter((p) => p[2] != null).map((p) => ({ x: p[0], y: p[2], cls: "hdot", op: 0.75, tip: hourTip(p) })),
-    ];
+    // one grey dot per hour: the flow the boiler asked for
+    const points = pts.map((p) => ({ x: p[0], y: p[1], cls: "cvdot", op: 1, tip: hourTip(p) }));
+    const outNow = a.outdoor;
     const layers = (X, Y, d) => {
-      if (fixed && a.flow_target != null) return `<line x1="${X(d.x0)}" x2="${X(d.x1)}" y1="${Y(a.flow_target)}" y2="${Y(a.flow_target)}" class="reg"/>`;
       let out = "";
-      if (!fixed && fit) {
-        const f = (x) => fit.intercept + fit.raw_slope * x;
-        out += `<line x1="${X(d.x0)}" y1="${Y(f(d.x0))}" x2="${X(d.x1)}" y2="${Y(f(d.x1))}" class="reg"/>`;
+      const ln = (f, cls) => `<line x1="${X(d.x0)}" y1="${Y(f(d.x0))}" x2="${X(d.x1)}" y2="${Y(f(d.x1))}" class="${cls}"/>`;
+      if (fixed && a.flow_target != null) out += ln(() => a.flow_target, "cvmine");
+      const mine = !fixed && fit ? (x) => fit.intercept + fit.raw_slope * x : null;
+      const need = rec ? (x) => rec.at_0 - rec.slope * x : null;
+      if (mine && need) {
+        // shade the gap between what you have and what the house needs
+        const poly = [[d.x0, mine(d.x0)], [d.x1, mine(d.x1)], [d.x1, need(d.x1)], [d.x0, need(d.x0)]];
+        out += `<polygon class="cvgap" points="${poly.map(([x, y]) => `${X(x).toFixed(1)},${Y(y).toFixed(1)}`).join(" ")}"/>`;
       }
-      if (rec) {
-        const g = (x) => rec.at_0 - rec.slope * x;
-        out += `<line x1="${X(d.x0)}" y1="${Y(g(d.x0))}" x2="${X(d.x1)}" y2="${Y(g(d.x1))}" class="rec"/>`;
+      if (mine) out += ln(mine, "cvmine");
+      if (need) out += ln(need, "cvneed");
+      if (outNow != null && a.flow_target != null) {
+        out += `<circle class="cvnow" cx="${X(outNow).toFixed(1)}" cy="${Y(a.flow_target).toFixed(1)}" r="6"/>`;
       }
       return out;
     };
     const plot = this._plot("curve", {
-      full: { x0: xmin, x1: xmax, y0: ymin, y1: ymax }, H: 160,
+      full: { x0: xmin, x1: xmax, y0: ymin, y1: ymax }, H: 170,
       xFmt: (v) => `${v}°`, yFmt: (v) => `${v}°`, layers, points,
     });
 
@@ -1019,9 +1220,13 @@ class BoilerMonitorCard extends HTMLElement {
       const d = s.flow_deviation;
       parts.push(`<span data-ent="${esc(a.entities?.flow_deviation || "")}" class="${Math.abs(d) > 5 ? "warnt" : ""}"><b>${d > 0 ? "+" : ""}${fmt(d, 1)} °C</b> ${esc(t.dev24)}</span>`);
     }
-    const legend = `<div class="legend">${fixed ? `<span><i class="lline"></i>${esc(t.fixed_at)}</span>` : `<span><i class="ldot"></i>${esc(t.leg_target)}</span>`}<span><i class="lhdot"></i>${esc(t.leg_actual)}</span>${rec ? `<span><i class="lrec"></i>${esc(t.leg_rec)}</span>` : ""}</div>`;
+    const legend = `<div class="legend wrapl"><span><i class="ldot grey"></i>${esc(t.l_pts)}</span>${
+      fixed ? `<span><i class="lc mine"></i>${esc(t.fixed_at)}</span>` : fit ? `<span><i class="lc mine"></i>${esc(t.l_curve)}</span>` : ""}${
+      rec ? `<span><i class="lc need"></i>${esc(t.l_need)}</span>` : ""}${
+      outNow != null && a.flow_target != null ? `<span><i class="lring"></i>${esc(t.l_now)}</span>` : ""}</div>`;
     const note = !fixed && !fit ? `<div class="muted small">${esc(t.need_curve)}</div>` : "";
-    return `${title}${plot}${legend}${note}<div class="cfoot">${parts.join("")}</div>${this._advice(a)}`;
+    const head = find ? `<div class="find"><b>${esc(find)}</b></div>` : "";
+    return `${title}${head}${plot}${legend}${note}<div class="cfoot">${parts.join("")}</div>${this._how(t.cv_how)}${this._advice(a)}`;
   }
 
   // What the flow should be so the rooms stay at the thermostat setting.
@@ -1062,7 +1267,8 @@ class BoilerMonitorCard extends HTMLElement {
     return `${head}<div class="cfoot">${parts.join("")}</div><div class="muted small">${esc(t.hl_note)}</div>`;
   }
 
-  // Comfort vs outdoor: how far the rooms are from the thermostat setting, per hour, vs outdoor temp.
+  // Comfort by outdoor temperature: how far the rooms stay from the set temperature
+  // in each band of outdoor temperature, and how hard the burner worked there.
   _comfort(a) {
     const t = this._t;
     const c = a.comfort || { verdict: "insufficient_data", n: 0 };
@@ -1072,49 +1278,46 @@ class BoilerMonitorCard extends HTMLElement {
     const icon = { good: "mdi:check-circle", none: "mdi:timer-sand", cold: "mdi:thermometer-chevron-up", warm: "mdi:thermometer-chevron-down" }[tone];
     let advice = (fixed && t[`af_${v}`]) || t[`a_${v}`] || "";
     advice = advice.replace("{h}", 24).replace("{n}", c.n ?? 0).replace("{s}", fmt(c.spread ?? 0, 1));
-    const sign = (x) => (x > 0 ? "+" : "") + fmt(x, 1);
-    const facts = v === "insufficient_data" ? "" : `<div class="vfacts">
-        <span><b>${sign(c.gap_cold)} °C</b> ${esc(t.gap_cold_l)}</span>
-        <span><b>${sign(c.gap_mild)} °C</b> ${esc(t.gap_mild_l)}</span>
-        <span><b>${fmt((c.duty_cold ?? 0) * 100, 0)} %</b> ${esc(t.duty_cold_l)}</span>
-        ${c.confidence ? `<span class="muted">${esc(t[`conf_${c.confidence}`] || c.confidence)} · n=${c.n}</span>` : ""}</div>`;
     const box = `<div class="verdict ${tone}" data-ent="${esc(a.entities?.comfort_verdict || "")}">
-        <ha-icon icon="${icon}"></ha-icon><div><b>${esc(t[`v_${v}`] || v)}</b><div class="vtext">${esc(advice)}</div>${facts}</div></div>`;
-    const head = `<div class="sec">${esc(t.comfort_title)}</div>`;
+        <ha-icon icon="${icon}"></ha-icon><div><b>${esc(t[`v_${v}`] || v)}</b><div class="vtext">${esc(advice)}</div>${
+        c.confidence ? `<div class="vfacts"><span class="muted">${esc(t[`conf_${c.confidence}`] || c.confidence)} · n=${c.n}</span></div>` : ""}</div></div>`;
+    const head = `<div class="sec">${esc(t.cf_title)}</div>`;
     const pts = a.comfort_points || [];
     if (!pts.length) return `${head}${box}`;
 
-    const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
-    const xmin = Math.floor(Math.min(...xs) - 1), xmax = Math.ceil(Math.max(...xs) + 1);
-    const ymin = Math.floor(Math.min(-1.5, ...ys) - 0.3), ymax = Math.ceil(Math.max(1.5, ...ys) + 0.3);
-    const n = pts.length;
-    const tip = (p) => tipHtml(esc(`${this._fmtTs(p[4])} – ${this._fmtTs(p[4] + 3600, false)}`), [
-      [t.tt_outdoor, `${fmt(p[0], 1)} °C`],
-      [t.tt_indoor, `${fmt(p[5], 1)} °C`],
-      [t.tt_setpoint, `${fmt(p[6], 1)} °C`],
-      [t.tt_gap, `${sign(p[1])} °C`],
-      [t.tt_duty, `${fmt(p[2] * 100, 0)} %`],
-      p[3] ? [t.tt_shorts, String(p[3])] : null,
-    ]);
-    const points = pts.map((p, i) => ({
-      x: p[0], y: p[1], op: (0.3 + 0.7 * (i + 1) / n).toFixed(2), tip: tip(p),
-      cls: p[1] < -0.5 ? "cdot cold" : p[1] > 0.5 ? "cdot warm" : "cdot ok",
-    }));
-    const layers = (X, Y, d) => {
-      let out = `<rect x="${X(d.x0)}" y="${Y(0.5)}" width="${X(d.x1) - X(d.x0)}" height="${Math.max(0, Y(-0.5) - Y(0.5))}" class="zone"/>`;
-      out += `<line x1="${X(d.x0)}" x2="${X(d.x1)}" y1="${Y(0)}" y2="${Y(0)}" class="zero"/>`;
-      if (c.fit_a != null && c.fit_b != null) {
-        const f = (x) => c.fit_a + c.fit_b * x;
-        out += `<line x1="${X(d.x0)}" y1="${Y(f(d.x0))}" x2="${X(d.x1)}" y2="${Y(f(d.x1))}" class="reg"/>`;
-      }
-      return out;
-    };
-    const plot = this._plot("comfort", {
-      full: { x0: xmin, x1: xmax, y0: ymin, y1: ymax }, H: 150,
-      xFmt: (v2) => `${v2}°`, yFmt: (v2) => `${v2 > 0 ? "+" : ""}${v2}°`, layers, points,
-    });
-    const legend = `<div class="legend"><span><i class="lzone"></i>${esc(t.leg_zone)}</span><span><i class="ldot cold"></i>&lt; −0.5</span><span><i class="ldot warm"></i>&gt; +0.5</span></div>`;
-    return `${head}${box}${plot}${legend}`;
+    // [outdoor, gap, duty, short cycles, hour, indoor, set] -> bands of outdoor temperature
+    const edges = [-Infinity, -5, 0, 5, 10, Infinity];
+    const bands = [];
+    for (let i = 0; i < edges.length - 1; i++) {
+      const lo = edges[i], hi = edges[i + 1];
+      const inb = pts.filter((p) => p[0] >= lo && p[0] < hi);
+      if (inb.length < 3) continue; // too few hours to say anything
+      const gap = inb.reduce((s2, p) => s2 + p[1], 0) / inb.length;
+      const duty = inb.reduce((s2, p) => s2 + p[2], 0) / inb.length;
+      const label = lo === -Infinity ? t.cf_lt.replace("{a}", hi) : hi === Infinity ? t.cf_ge.replace("{a}", lo)
+        : t.cf_rng.replace("{a}", lo).replace("{b}", hi);
+      bands.push({ label, gap, duty, n: inb.length });
+    }
+    if (!bands.length) return `${head}${box}`;
+    const sign = (x) => (x > 0 ? "+" : x < 0 ? "−" : "") + fmt(Math.abs(x), 1);
+    // the finding: the band furthest from the set temperature
+    const worst = bands.reduce((w, b) => (Math.abs(b.gap) > Math.abs(w.gap) ? b : w), bands[0]);
+    let find = t.cf_find_ok;
+    if (worst.gap < -0.5) find = (worst.duty >= 0.8 ? t.cf_find_cold_flow : t.cf_find_cold);
+    else if (worst.gap > 0.5) find = t.cf_find_warm;
+    find = find.replace("{r}", worst.label).replace("{g}", fmt(Math.abs(worst.gap), 1)).replace("{d}", Math.round(worst.duty * 100));
+    const span = Math.max(1.5, ...bands.map((b) => Math.abs(b.gap))) * 1.1;
+    const rows = bands.map((b) => {
+      const w = (Math.abs(b.gap) / span) * 50;
+      const cls = b.gap < -0.5 ? "cold" : b.gap > 0.5 ? "warm" : "ok";
+      const side = b.gap < 0 ? `right:50%;width:${w.toFixed(1)}%` : `left:50%;width:${w.toFixed(1)}%`;
+      return `<div class="cfrow"><div class="cfl">${esc(b.label)}</div>
+        <div class="cft"><div class="cfz" style="left:${(50 - (0.5 / span) * 50).toFixed(1)}%;width:${((0.5 / span) * 100).toFixed(1)}%"></div>
+          <div class="cfmid"></div><div class="cfb ${cls}" style="${side}"></div></div>
+        <div class="cfv ${cls}"><b>${sign(b.gap)} °C</b><span>${esc(t.cf_hours.replace("{n}", b.n).replace("{d}", Math.round(b.duty * 100)))}</span></div></div>`;
+    }).join("");
+    const legend = `<div class="legend wrapl"><span><i class="lb cold"></i>${esc(t.l_gap)}</span><span><i class="lzone"></i>${esc(t.leg_zone)}</span><span><i class="lb warm"></i>&gt; +0.5 °C</span></div>`;
+    return `${head}<div class="find"><b>${esc(find)}</b></div><div class="cfgrid">${rows}</div>${legend}${this._how(t.cf_how)}${box}`;
   }
 
   // How fast the house warms up: one dot per measured warm-up, minutes per °C vs outdoor.
@@ -1157,7 +1360,7 @@ class BoilerMonitorCard extends HTMLElement {
       full: { x0: xmin, x1: xmax, y0: 0, y1: ymax }, H: 130,
       xFmt: (v2) => `${v2}°`, yFmt: (v2) => `${v2}m`, layers, points,
     });
-    return `${head}${plot}<div class="cfoot">${parts.join("")}</div>`;
+    return `${head}${plot}<div class="cfoot">${parts.join("")}</div>${this._how(t.hu_how)}`;
   }
 
   _corr(a) {
@@ -1193,7 +1396,7 @@ class BoilerMonitorCard extends HTMLElement {
         ? `<span data-ent="${esc(a.entities?.energy_per_hdd || "")}"><b>${fmt(perHdd, 1)}</b> ${esc(t.kwh_hdd)}</span>`
         : `<span data-ent="${esc(a.entities?.burn_per_hdd || "")}"><b>${fmt(perHdd * 60, 0)}</b> ${esc(t.per_hdd)}</span>`) : ""}
       ${reg ? `<span class="muted">R² ${fmt(reg.r2, 2)} · n=${reg.n}</span>` : ""}</div>`;
-    return `${head}${plot}${foot}`;
+    return `${head}${plot}${foot}${this._how(t.corr_how)}`;
   }
 }
 
@@ -1297,6 +1500,40 @@ const STYLE = `
   .bcol { flex: 1; width: 100%; display: flex; align-items: flex-end; }
   .bf { width: 100%; background: var(--bm-burn); border-radius: 3px 3px 0 0; min-height: 1px; opacity: .85; }
   .bf.has-short { box-shadow: inset 0 3px 0 var(--bm-short); }
+  .bars.hdd { position: relative; --bcol-h: 82px; height: auto; }
+  .bars.hdd .bv { height: 12px; flex: none; }
+  .bars.hdd .bf { background: color-mix(in srgb, var(--secondary-text-color) 45%, transparent); opacity: 1; }
+  .bars.hdd .bf.high { background: var(--bm-burn); }
+  .bars.hdd .bf.part { background: repeating-linear-gradient(45deg, color-mix(in srgb, var(--secondary-text-color) 45%, transparent) 0 3px, transparent 3px 6px); }
+  .bars.hdd .bcol { height: var(--bcol-h); flex: none; }
+  .bmild { width: 100%; text-align: center; font-size: 8px; color: var(--secondary-text-color); opacity: .7; writing-mode: vertical-rl; transform: rotate(180deg); align-self: flex-end; height: 40px; }
+  .busual { position: absolute; left: 0; right: 0; border-top: 1px dashed var(--primary-text-color); opacity: .55; pointer-events: none; }
+  .busual span { position: absolute; right: 0; top: -14px; font-size: 9px; color: var(--primary-text-color); background: var(--card-background-color); padding: 0 3px; }
+  .lb.hddb { background: color-mix(in srgb, var(--secondary-text-color) 45%, transparent); }
+  .lb.high { background: var(--bm-burn); }
+  .cvdot { fill: var(--secondary-text-color); opacity: .35; }
+  .cvmine { stroke: var(--primary-color); stroke-width: 2.4; }
+  .cvneed { stroke: var(--bm-good); stroke-width: 2.4; stroke-dasharray: 6 4; }
+  .cvgap { fill: color-mix(in srgb, var(--bm-good) 12%, transparent); }
+  .cvnow { fill: none; stroke: var(--primary-text-color); stroke-width: 2; }
+  .ldot.grey { background: var(--secondary-text-color); opacity: .5; }
+  .lc.mine { border-color: var(--primary-color); }
+  .lc.need { border-top: 2px dashed var(--bm-good); }
+  .lring { width: 8px; height: 8px; border-radius: 50%; border: 2px solid var(--primary-text-color); display: inline-block; }
+  .cfgrid { display: flex; flex-direction: column; gap: 8px; }
+  .cfrow { display: grid; grid-template-columns: 92px 1fr 104px; align-items: center; gap: 8px; font-size: 12px; }
+  .cfl { color: var(--secondary-text-color); }
+  .cft { position: relative; height: 16px; }
+  .cfz { position: absolute; top: 0; bottom: 0; background: color-mix(in srgb, var(--bm-good) 14%, transparent); border-radius: 3px; }
+  .cfmid { position: absolute; left: 50%; top: -2px; bottom: -2px; border-left: 1px solid var(--secondary-text-color); opacity: .6; }
+  .cfb { position: absolute; top: 3px; bottom: 3px; border-radius: 3px; background: color-mix(in srgb, var(--secondary-text-color) 45%, transparent); }
+  .cfb.cold { background: var(--bm-short); } .cfb.warm { background: var(--bm-burn); }
+  .cfv { display: flex; flex-direction: column; line-height: 1.2; }
+  .cfv b { font-weight: 500; font-variant-numeric: tabular-nums; }
+  .cfv span { font-size: 10px; color: var(--secondary-text-color); }
+  .cfv.cold b { color: var(--bm-short); } .cfv.warm b { color: var(--bm-burn); }
+  .lb.cold { background: var(--bm-short); } .lb.warm { background: var(--bm-burn); }
+  .lb.part { background: repeating-linear-gradient(45deg, color-mix(in srgb, var(--secondary-text-color) 45%, transparent) 0 2px, transparent 2px 4px); }
   .bd { font-size: 10px; color: var(--secondary-text-color); }
   .bo { font-size: 9px; color: var(--secondary-text-color); }
   svg.corr { width: 100%; height: auto; display: block; }
@@ -1368,6 +1605,26 @@ const STYLE = `
   .lc.tgt { border-top: 2px dashed var(--secondary-text-color); }
   .lb { width: 12px; height: 8px; border-radius: 2px; display: inline-block; }
   .lb.burn { background: var(--bm-burn); } .lb.dem { background: color-mix(in srgb, var(--bm-burn) 25%, transparent); }
+  .find { display: flex; flex-direction: column; gap: 2px; font-size: 13px; line-height: 1.35; }
+  .find b { font-size: 14px; font-weight: 500; }
+  .find span { color: var(--secondary-text-color); }
+  .band { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--secondary-text-color); margin-bottom: -6px; }
+  .tburn.short { fill: color-mix(in srgb, var(--bm-short) 22%, transparent); }
+  .gap { fill: color-mix(in srgb, var(--bm-short) 26%, transparent); }
+  .lroom { fill: none; stroke: var(--primary-text-color); stroke-width: 1.8; stroke-linejoin: round; }
+  .lset { fill: none; stroke: var(--secondary-text-color); stroke-width: 1.3; stroke-dasharray: 3 3; }
+  .cth { stroke: var(--bm-good); stroke-width: 1.2; stroke-dasharray: 2 3; }
+  .cthl { font-size: 9px; fill: var(--bm-good); }
+  .lc.room { border-color: var(--primary-text-color); }
+  .lc.set { border-top: 2px dotted var(--secondary-text-color); }
+  .lc.cth { border-top: 2px dotted var(--bm-good); }
+  .lb.gap { background: color-mix(in srgb, var(--bm-short) 30%, transparent); }
+  .lb.short { background: color-mix(in srgb, var(--bm-short) 30%, transparent); }
+  .lb.burn { background: color-mix(in srgb, var(--bm-burn) 30%, transparent); }
+  .lb.dem { background: color-mix(in srgb, var(--bm-burn) 12%, transparent); }
+  details.how { font-size: 12px; color: var(--secondary-text-color); line-height: 1.45; margin-top: -4px; }
+  details.how summary { cursor: pointer; color: var(--primary-color); width: max-content; }
+  details.how div { margin-top: 4px; }
 `;
 
 // ---------------------------------------------------------------- register
