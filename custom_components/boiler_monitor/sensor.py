@@ -16,12 +16,12 @@ from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from .const import (
+    CONF_THERMAL_POWER,
     CONF_DHW,
     CONF_FLAME,
     CONF_FLOW_SETPOINT,
     CONF_GAS,
     CONF_MODULATION,
-    CONF_POWER_MAX,
     CONF_STARTS,
     CONF_FLOW_TEMP,
     CONF_INDOOR_TEMPS,
@@ -105,9 +105,9 @@ STATUS_DESC = SensorEntityDescription(
 # Needed by entities that don't depend on optional sensors
 REQUIRES: dict[str, tuple[str, ...]] = {
     "condensing_ratio": (CONF_RETURN_TEMP,),
-    "heat_power": (CONF_MODULATION, CONF_POWER_MAX),
-    "energy_today": (CONF_MODULATION, CONF_POWER_MAX),
-    "energy_per_hdd": (CONF_MODULATION, CONF_POWER_MAX, HAS_OUTDOOR),
+    "heat_power": ("has_thermal_power",),
+    "energy_today": ("has_thermal_power",),
+    "energy_per_hdd": ("has_thermal_power", HAS_OUTDOOR),
     "modulation": (CONF_MODULATION,),
     "modulation_avg": (CONF_MODULATION,),
     "modulation_low": (CONF_MODULATION,),
@@ -146,6 +146,8 @@ async def async_setup_entry(hass: HomeAssistant, entry, async_add_entities: AddE
     def has(key: str) -> bool:
         if key == HAS_OUTDOOR:
             return monitor.has_outdoor
+        if key == "has_thermal_power":
+            return monitor.has_power
         if key == HAS_ENERGY:
             return monitor.has_power or bool(cfg.get(CONF_GAS))
         return bool(cfg.get(key))
@@ -242,6 +244,7 @@ class BoilerStatusSensor(BoilerEntity, SensorEntity):
                 "power": bool(m.has_power),
                 "starts": cfg.get(CONF_STARTS),
                 "gas": cfg.get(CONF_GAS),
+                "thermal_power": cfg.get(CONF_THERMAL_POWER),
                 "flow": cfg.get(CONF_FLOW_TEMP),
                 "return": cfg.get(CONF_RETURN_TEMP),
                 "outdoor": m.outdoor_source,
@@ -256,6 +259,7 @@ class BoilerStatusSensor(BoilerEntity, SensorEntity):
                 "return": m.source_unit(CONF_RETURN_TEMP),
                 "setpoint": m.source_unit(CONF_FLOW_SETPOINT),
                 "gas": m.source_unit(CONF_GAS),
+                "thermal_power": m.source_unit(CONF_THERMAL_POWER),
             },
             "timeline": m.timeline(24),
             "demand_timeline": m.demand_timeline(24) if m.has_flame else [],
