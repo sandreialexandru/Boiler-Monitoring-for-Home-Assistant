@@ -699,3 +699,19 @@ For every steady hour (thermostat setting unchanged) in which the burner ran at 
 - Rooms at the setting while the burner runs only part of the hour → the recommended flow is lower: the boiler would run longer at a lower temperature, which is what weather compensation is for.
 
 On the boiler, change the slope by the factor shown, then the offset until its flow target at the current outdoor temperature matches the recommended line. Re-check after a few days.
+
+
+### Cumulative burner operating hours
+
+An optional `burner_operating_hours_entity` exposes the
+boiler's lifetime operating-hours counter in status statistics
+as `boiler_operating_hours_total`.
+
+Supported source units: h, min and s.
+
+This counter is independent of observed heating-cycle runtime.
+It may also include domestic hot water operation.
+
+The cumulative runtime is also exposed as a dedicated Home
+Assistant duration sensor with a total-increasing state class.
+It does not replace the monitor's observed daily heating runtime.

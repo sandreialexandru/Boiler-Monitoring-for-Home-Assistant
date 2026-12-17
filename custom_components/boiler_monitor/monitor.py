@@ -28,6 +28,7 @@ from homeassistant.util import dt as dt_util, slugify
 
 from . import comfort as cmf
 from .const import (
+    CONF_OPERATING_HOURS,
     CONF_BURNER,
     CONF_BURNER_ON_STATE,
     CONF_CSV_LOG,
@@ -525,6 +526,20 @@ class BoilerMonitor:
     def _on_counter_event(self, event: Event) -> None:
         self._read_counters(dt_util.utcnow().timestamp())
         self._notify_entities()
+
+    def burner_operating_hours(self) -> float | None:
+        entity = self.cfg.get(CONF_OPERATING_HOURS)
+        value = self._state_val(entity)
+        unit = (self.source_unit(CONF_OPERATING_HOURS) or "").lower().strip()
+        if value is None or value < 0:
+            return None
+        factors = {
+            "h": 1.0,
+            "min": 1 / 60,
+            "s": 1 / 3600,
+        }
+        factor = factors.get(unit)
+        return value * factor if factor is not None else None
 
     def pressure(self) -> float | None:
         ent = self.cfg.get(CONF_PRESSURE)
@@ -1559,6 +1574,8 @@ class BoilerMonitor:
         if self.cfg.get(CONF_GAS):
             out["gas_today"] = round(self._sum_hours(_hour_key(today_start), now + 1, "gas"), 3)
             out["gas_per_hdd"] = self.burn_per_hdd(7, "gas")
+        if self.cfg.get(CONF_OPERATING_HOURS):
+            out["boiler_operating_hours_total"] = self.burner_operating_hours()
         self.heat_loss_data = self.heat_loss()
         out["heat_loss_w_per_k"] = (self.heat_loss_data or {}).get("w_per_k")
         self.curve_advice_data = self.curve_advice()

@@ -10,6 +10,7 @@ from homeassistant.core import callback
 from homeassistant.helpers import selector as sel
 
 from .const import (
+    CONF_OPERATING_HOURS,
     CONF_BURNER,
     CONF_BURNER_ON_STATE,
     CONF_CSV_LOG,
@@ -113,6 +114,7 @@ def entities_schema(src: dict[str, Any], with_name: bool) -> vol.Schema:
             _opt(CONF_DHW, src): sel.EntitySelector(
                 sel.EntitySelectorConfig(domain=["binary_sensor", "switch", "input_boolean", "sensor"])
             ),
+            _opt(CONF_OPERATING_HOURS, src): sel.EntitySelector(sel.EntitySelectorConfig(domain="sensor")),
             _opt(CONF_MODULATION, src): sel.EntitySelector(sel.EntitySelectorConfig(domain="sensor")),
             _opt(CONF_POWER_MAX, src): _num(0, 100, 0.1, "kW"),
             _opt(CONF_POWER_MIN, src): _num(0, 100, 0.1, "kW"),
